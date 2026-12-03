@@ -1,0 +1,17 @@
+{
+  "name": "photoclean",
+  "version": "1.2.0",
+  "private": true,
+  "description": "PhotoClean — OLED 极简暗房相册整理工具（Android 原生 + macOS/Windows 桌面版）",
+  "scripts": {
+    "install:all": "pnpm install --prefix server && pnpm install --prefix web",
+    "dev": "node scripts/dev.mjs",
+    "build": "pnpm run build --prefix web && pnpm run build --prefix server",
+    "start": "node server/dist/index.js",
+    "test": "pnpm test --prefix server",
+    "deploy": "pnpm dlx wrangler@4.128.0 pages deploy site --project-name photoclean --branch main"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

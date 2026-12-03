@@ -1,0 +1,17 @@
+node_modules/
+server/node_modules/
+web/node_modules/
+server/dist/
+web/dist/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+design/
+docs/competitors/
+docs/emu-v110/
+docs/emu-v120/
+docs/apk-download-qr.png
+.wrangler/
+.DS_Store
+*.log

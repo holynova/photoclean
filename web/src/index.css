@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+:root {
+  --bg-black: #000000;
+  --glass-bg: rgba(38, 38, 42, 0.72);
+  --glass-bg-hover: rgba(56, 56, 62, 0.84);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --ink-white: #ffffff;
+  --ink-muted: rgba(255, 255, 255, 0.52);
+  --ink-faint: rgba(255, 255, 255, 0.28);
+  --danger-red: #ff453a;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  min-height: 100%;
+  background: #000000;
+  color: #ffffff;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-serif-num {
+  font-family: 'Georgia', 'Times New Roman', 'Songti SC', 'Noto Serif SC', serif;
+}
+
+/* Native iOS-style translucent dark glass circle & pill buttons */
+.glass-btn {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  color: #ffffff;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.glass-btn:hover {
+  background: var(--glass-bg-hover);
+}
+
+.glass-btn:active {
+  transform: scale(0.95);
+}
+
+/* Open calendar spread center V-fold crease */
+.book-fold-crease {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.04) 44%,
+    rgba(0, 0, 0, 0.14) 49.5%,
+    rgba(255, 255, 255, 0.35) 50.5%,
+    rgba(0, 0, 0, 0.05) 56%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+/* Lavender-to-periwinkle serif stat gradient from FlipYear completion card */
+.stat-gradient {
+  background: linear-gradient(95deg, #f3b5f8 0%, #c8affc 52%, #8ca8ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hide scrollbars on wheel containers */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

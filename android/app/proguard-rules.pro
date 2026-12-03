@@ -1,0 +1,2 @@
+-keep class com.photoclean.app.data.db.** { *; }
+-keep class com.photoclean.app.data.model.** { *; }

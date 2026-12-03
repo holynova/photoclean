@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif);
+    color: var(--foreground);
+    line-height: 1.5;
+  }
+  .wrap { display: flex; flex-direction: column; gap: 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 12px);
+    padding: 16px;
+  }
+  .title { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .sub { font-size: 12px; color: var(--muted-foreground, #8e929e); margin-bottom: 12px; }
+  svg { width: 100%; display: block; overflow: visible; }
+  .bars { display: flex; flex-direction: column; gap: 10px; }
+  .brow { display: grid; grid-template-columns: 84px 1fr 146px; align-items: center; gap: 10px; font-size: 12px; }
+  .bname { font-weight: 600; white-space: nowrap; }
+  .btrack { height: 10px; border-radius: 999px; background: var(--muted); overflow: hidden; }
+  .bfill { height: 100%; border-radius: 999px; }
+  .bval { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted-foreground, #9aa0ae); font-size: 11px; white-space: nowrap; }
+  .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: 11px; color: var(--muted-foreground, #9aa0ae); }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="title">相册清理竞品二维定位图（情绪与审美价值 × 清理效率与本地隐私）</div>
+    <div class="sub">横轴：清理智能化与纯本地隐私友好度 · 纵轴：颜值质感、回忆仪式感与小红书自传播力</div>
+    <svg viewBox="0 0 680 340" height="340" role="img" aria-label="竞品二维定位图">
+      <!-- Quadrant background tints -->
+      <rect x="60" y="20" width="290" height="140" fill="var(--muted)" opacity="0.22" rx="6" />
+      <rect x="350" y="20" width="290" height="140" fill="var(--accent-surface, rgba(99,102,241,0.12))" rx="6" />
+      <rect x="60" y="160" width="290" height="140" fill="var(--muted)" opacity="0.14" rx="6" />
+      <rect x="350" y="160" width="290" height="140" fill="var(--muted)" opacity="0.22" rx="6" />
+
+      <!-- Axes -->
+      <line x1="60" y1="160" x2="640" y2="160" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4" />
+      <line x1="350" y1="20" x2="350" y2="300" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4" />
+      <rect x="60" y="20" width="580" height="280" fill="none" stroke="var(--border)" stroke-width="1" rx="8" />
+
+      <!-- Quadrant Corner Labels -->
+      <text x="72" y="38" font-size="11" fill="var(--muted-foreground, #8e929e)">高情绪打卡 / 偏手动或重订阅</text>
+      <text x="628" y="38" text-anchor="end" font-size="11" font-weight="700" fill="var(--primary)">黄金象限：高颜值仪式感 + 纯本地智能高效</text>
+      <text x="72" y="290" font-size="11" fill="var(--muted-foreground, #8e929e)">强云端/强订阅工具流</text>
+      <text x="628" y="290" text-anchor="end" font-size="11" fill="var(--muted-foreground, #8e929e)">高效率实用派 / 偏工具审美</text>
+
+      <!-- Axis Titles -->
+      <text x="350" y="326" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)">纯本地隐私 &amp; 智能相似清理能力 →</text>
+      <text x="20" y="160" text-anchor="middle" font-size="11" font-weight="600" fill="var(--foreground)" transform="rotate(-90 20 160)">审美与回忆情绪价值 →</text>
+
+      <!-- Competitor Dots -->
+      <!-- 一刻相册 (x=140, y=250) -->
+      <circle cx="155" cy="242" r="10" fill="var(--chart-4, #f59e0b)" opacity="0.88" />
+      <text x="172" y="246" font-size="12" font-weight="600" fill="var(--foreground)">一刻相册</text>
+      <text x="172" y="260" font-size="10" fill="var(--muted-foreground, #8e929e)">云端AI搜图 · 隐私顾虑</text>
+
+      <!-- Cleanup (x=275, y=258) -->
+      <circle cx="290" cy="252" r="12" fill="var(--chart-5, #ef4444)" opacity="0.85" />
+      <text x="308" y="256" font-size="12" font-weight="600" fill="var(--foreground)">Cleanup</text>
+      <text x="308" y="270" font-size="10" fill="var(--muted-foreground, #8e929e)">1亿+用户 · 激进周订阅</text>
+
+      <!-- Slidebox (x=420, y=218) -->
+      <circle cx="430" cy="215" r="10" fill="var(--chart-3, #10b981)" opacity="0.88" />
+      <text x="447" y="219" font-size="12" font-weight="600" fill="var(--foreground)">Slidebox</text>
+      <text x="447" y="233" font-size="10" fill="var(--muted-foreground, #8e929e)">一键归类相册 · 缺AI叠摞</text>
+
+      <!-- Sponge (x=475, y=155) -->
+      <circle cx="470" cy="144" r="9" fill="var(--chart-2, #38bdf8)" opacity="0.9" />
+      <text x="486" y="148" font-size="12" font-weight="600" fill="var(--foreground)">Sponge</text>
+      <text x="486" y="162" font-size="10" fill="var(--muted-foreground, #8e929e)">低价买断 · 清爽进度打卡</text>
+
+      <!-- Swipewipe (x=250, y=112) -->
+      <circle cx="242" cy="112" r="11" fill="var(--chart-6, #ec4899)" opacity="0.9" />
+      <text x="260" y="116" font-size="12" font-weight="600" fill="var(--foreground)">Swipewipe</text>
+      <text x="260" y="130" font-size="10" fill="var(--muted-foreground, #8e929e)">2000万下载 · 订阅贵槽点多</text>
+
+      <!-- FlipYear (x=505, y=76) -->
+      <circle cx="505" cy="76" r="11" fill="var(--chart-1, #8b5cf6)" opacity="0.92" />
+      <text x="488" y="62" text-anchor="end" font-size="12" font-weight="700" fill="var(--foreground)">FlipYear</text>
+      <text x="488" y="76" text-anchor="end" font-size="10" fill="var(--muted-foreground, #8e929e)">3D翻页书标杆 · 仅移动端</text>
+
+      <!-- PhotoClean (Ours) (x=572, y=88) -->
+      <circle cx="572" cy="88" r="16" fill="var(--success, #22c55e)" opacity="0.22" />
+      <circle cx="572" cy="88" r="10" fill="var(--success, #22c55e)" stroke="var(--card)" stroke-width="2.5" />
+      <text x="572" y="116" text-anchor="middle" font-size="12" font-weight="800" fill="var(--success, #22c55e)">PhotoClean（我们）</text>
+      <text x="572" y="130" text-anchor="middle" font-size="10" fill="var(--muted-foreground, #8e929e)">跨桌面+安卓 · 免费零订阅</text>
+    </svg>
+  </div>
+
+  <div class="card">
+    <div class="title">App Store 评分与用户评价量级对比（实时抓取数据）</div>
+    <div class="sub">按评分区间展示；右侧为主要地区 App Store 评分与累计评价数</div>
+    <div class="bars">
+      <div class="brow">
+        <span class="bname">Slidebox</span>
+        <div class="btrack"><div class="bfill" style="width:96.2%;background:var(--chart-3,#10b981)"></div></div>
+        <span class="bval">4.81★ (1.68万)</span>
+      </div>
+      <div class="brow">
+        <span class="bname">FlipYear</span>
+        <div class="btrack"><div class="bfill" style="width:95.4%;background:var(--chart-1,#8b5cf6)"></div></div>
+        <span class="bval">4.77★ (358 / 美区4.91)</span>
+      </div>
+      <div class="brow">
+        <span class="bname">Sponge</span>
+        <div class="btrack"><div class="bfill" style="width:95.0%;background:var(--chart-2,#38bdf8)"></div></div>
+        <span class="bval">4.75★ (32 / 安卓热门)</span>
+      </div>
+      <div class="brow">
+        <span class="bname">Swipewipe</span>
+        <div class="btrack"><div class="bfill" style="width:93.8%;background:var(--chart-6,#ec4899)"></div></div>
+        <span class="bval">4.69★ (10.45万)</span>
+      </div>
+      <div class="brow">
+        <span class="bname">Cleanup</span>
+        <div class="btrack"><div class="bfill" style="width:93.0%;background:var(--chart-5,#ef4444)"></div></div>
+        <span class="bval">4.65★ (77.38万)</span>
+      </div>
+      <div class="brow">
+        <span class="bname">一刻相册</span>
+        <div class="btrack"><div class="bfill" style="width:83.6%;background:var(--chart-4,#f59e0b)"></div></div>
+        <span class="bval">4.18★ (5.77万)</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
